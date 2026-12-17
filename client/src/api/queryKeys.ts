@@ -1,0 +1,17 @@
+export const qk = {
+  me: ['me'] as const,
+  home: ['home'] as const,
+  filters: ['filters'] as const,
+  games: (query: unknown) => ['games', query] as const,
+  game: (key: string) => ['game', key] as const,
+  reviews: (key: string, query: unknown) => ['reviews', key, query] as const,
+  similar: (key: string) => ['similar', key] as const,
+  top: (genre?: number) => ['top', genre ?? 'all'] as const,
+  releases: (query: unknown) => ['releases', query] as const,
+  company: (kind: string, id: number) => ['company', kind, id] as const,
+  myReviews: ['my-reviews'] as const,
+  moderation: (query: unknown) => ['moderation', query] as const,
+  adminSummary: ['admin', 'summary'] as const,
+  adminList: (entity: string, query: unknown) => ['admin', entity, query] as const,
+  adminGame: (id: number) => ['admin', 'game', id] as const,
+};

@@ -1,0 +1,29 @@
+{
+  "name": "neon-vault",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NEON VAULT — каталог видеоигр: React SPA + REST API + PostgreSQL",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c yellow,cyan \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:client": "npm run dev -w @neon-vault/client",
+    "dev:server": "npm run dev -w @neon-vault/server",
+    "build": "npm run build -w @neon-vault/client",
+    "start": "npm run start -w @neon-vault/server",
+    "db:create": "createdb ${PGDATABASE:-neon_vault}",
+    "db:schema": "psql -v ON_ERROR_STOP=1 -d ${PGDATABASE:-neon_vault} -v schema=${DB_SCHEMA:-neon_vault} -f db/schema.sql",
+    "db:seed": "psql -v ON_ERROR_STOP=1 -d ${PGDATABASE:-neon_vault} -v schema=${DB_SCHEMA:-neon_vault} -f db/seed.sql",
+    "db:reset": "psql -v ON_ERROR_STOP=1 -d ${PGDATABASE:-neon_vault} -v schema=${DB_SCHEMA:-neon_vault} -f db/reset.sql && npm run db:schema && npm run db:seed",
+    "db:setup": "npm run db:schema && npm run db:seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

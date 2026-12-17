@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.preview/
+.npm-cache/
+*.local
+.DS_Store
+.env
+client/.env
+server/.env
+shots/
+.npm/
