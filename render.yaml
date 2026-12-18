@@ -1,0 +1,39 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+#
+# База данных живёт на отдельном сервере, поэтому раздел `databases` здесь
+# отсутствует: Render подключается к ней по DATABASE_URL как к внешней БД.
+#
+# Что произойдёт при создании Blueprint:
+#   1. Render соберёт клиент (`npm run build`) и запустит `npm start`.
+#   2. Значение DATABASE_URL он попросит ввести вручную (sync: false).
+#   3. JWT_SECRET сгенерирует сам (generateValue: true).
+#   4. CLIENT_ORIGIN не задаётся: сервер возьмёт адрес из RENDER_EXTERNAL_URL.
+
+services:
+  - type: web
+    name: neon-vault
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/home
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Строка подключения к вашей внешней PostgreSQL — вводится в дашборде.
+      - key: DATABASE_URL
+        sync: false
+      # На сервере БД SSL выключен (ssl=off), поэтому TLS не включаем.
+      - key: DATABASE_SSL
+        value: "false"
+      - key: DB_SCHEMA
+        value: neon_vault
+      - key: JWT_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: LOG_LEVEL
+        value: info

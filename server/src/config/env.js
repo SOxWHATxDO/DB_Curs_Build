@@ -121,7 +121,10 @@ const envSchema = z.object({
     z
       .string()
       .url('CLIENT_ORIGIN должен быть абсолютным URL, например http://localhost:5173')
-      .default('http://localhost:5173'),
+      // На Render публичный адрес сервиса известен только после создания,
+      // но платформа сама передаёт его в RENDER_EXTERNAL_URL. Используем его
+      // как значение по умолчанию, чтобы CORS работал без ручной настройки.
+      .default(process.env.RENDER_EXTERNAL_URL ?? 'http://localhost:5173'),
   ),
 
   COOKIE_SECURE: optional(boolean(rawNodeEnv === 'production')),
